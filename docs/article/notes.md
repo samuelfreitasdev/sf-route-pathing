@@ -134,8 +134,9 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
 - Capturadas sem ferramenta nova: o Chrome em modo sem janela, comandado por um roteiro em Node, e um programa pequeno em
   Swift para montar os GIFs. Só dados inventados, numa cópia separada do sistema. O roteiro não ficou no projeto.
 - **Problemas vistos ao capturar:** (corrigido: o app agora ignora posições de antes do início) o app aceitava a posição antiga que o iPhone guarda ao começar a
-  gravar (uma gravação de 2 minutos apareceu com 2h 41min). Ainda abertos: o exemplo "Passeio em Fortaleza" não acha rota para caminhão
-  com as medidas padrão; a mensagem de erro da API aparece em inglês na interface em português.
+  gravar (uma gravação de 2 minutos apareceu com 2h 41min). Também corrigidos: os exemplos tinham paradas em
+  ruas que o caminhão padrão não alcança (três pontos do Centro, movidos de 44 a 310 m); e as mensagens de erro da API,
+  escritas em inglês, agora são traduzidas pela interface.
 
 ## Números medidos
 

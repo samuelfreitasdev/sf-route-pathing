@@ -103,6 +103,8 @@ Um módulo só, de dentro de `backend/`: `./gradlew :libs:route-core:test`.
   O ajuste de trajetos às vias não aplica limite nenhum. As faixas aceitas se repetem em `VehicleSize` (core),
   `Vehicle.swift` e `web/src/lib/size.ts`.
 - Arquivos importados vêm de fora: o leitor de GPX não aceita DTD nem entidades externas.
+- A API responde erros em inglês; a interface os traduz em `web/src/lib/errors.ts`. Mensagem nova no servidor: traduza lá.
+- As paradas dos exemplos da interface foram escolhidas para o caminhão com medidas padrão alcançá-las; confira se mudar.
 - A porta 8081 (saúde e métricas) não exige chave e não pode ser publicada fora da máquina.
 
 ## Convenções essenciais
