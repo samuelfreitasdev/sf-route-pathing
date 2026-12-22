@@ -428,6 +428,10 @@ ficam em `route-core`, podem virar um serviço separado se o volume exigir.
 
 <img src="images/pt/app.gif" width="300" alt="Animação do app de gravação">
 
+| Trajetos | Gravando | Trajeto gravado | Veículo |
+|---|---|---|---|
+| <img src="images/pt/app-trips.jpg" width="200" alt="Trajetos"> | <img src="images/pt/app-recording.jpg" width="200" alt="Gravando"> | <img src="images/pt/app-trip.jpg" width="200" alt="Trajeto gravado"> | <img src="images/pt/app-vehicle.jpg" width="200" alt="Veículo"> |
+
 Fica em `ios/` ([como usar](../ios/README.pt-BR.md)). Grava o trajeto, guarda tudo no celular e exporta o arquivo JSON do
 projeto. Só grava quando a pessoa manda, continua com a tela bloqueada, pede a localização apenas "durante o uso" e não
 precisa de internet para gravar. Os trajetos ficam fora do backup do iCloud. O app não envia nada sozinho ao servidor.

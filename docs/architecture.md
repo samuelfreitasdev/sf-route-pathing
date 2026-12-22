@@ -430,6 +430,10 @@ This is the iOS app's route: it keeps everything on the phone and exports a file
 
 <img src="images/en/app.gif" width="300" alt="Recording app animation">
 
+| Trips | Recording | Recorded trip | Vehicle |
+|---|---|---|---|
+| <img src="images/en/app-trips.jpg" width="200" alt="Trips"> | <img src="images/en/app-recording.jpg" width="200" alt="Recording"> | <img src="images/en/app-trip.jpg" width="200" alt="Recorded trip"> | <img src="images/en/app-vehicle.jpg" width="200" alt="Vehicle"> |
+
 It lives in `ios/` ([how to use it](../ios/README.md)). It records the trip, keeps everything on the phone and exports the
 project's JSON file. It records only when the person asks, goes on with the screen locked, asks for location only "while
 using" and needs no internet to record. Trips stay out of the iCloud backup. The app sends nothing to the server by

@@ -31,6 +31,10 @@ O app de gravação para iPhone:
 
 <img src="docs/images/pt/app.gif" width="300" alt="Animação do app: lista de trajetos, gravação, trajeto gravado e veículo">
 
+| Trajetos | Gravando | Trajeto gravado | Veículo |
+|---|---|---|---|
+| <img src="docs/images/pt/app-trips.jpg" width="200" alt="Trajetos"> | <img src="docs/images/pt/app-recording.jpg" width="200" alt="Gravando"> | <img src="docs/images/pt/app-trip.jpg" width="200" alt="Trajeto gravado"> | <img src="docs/images/pt/app-vehicle.jpg" width="200" alt="Veículo"> |
+
 As imagens usam só dados inventados: trajetos do simulador e posições simuladas no iPhone de teste.
 
 ## Execução

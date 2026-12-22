@@ -31,6 +31,10 @@ The iPhone recording app:
 
 <img src="docs/images/en/app.gif" width="300" alt="App animation: trip list, recording, recorded trip and vehicle">
 
+| Trips | Recording | Recorded trip | Vehicle |
+|---|---|---|---|
+| <img src="docs/images/en/app-trips.jpg" width="200" alt="Trips"> | <img src="docs/images/en/app-recording.jpg" width="200" alt="Recording"> | <img src="docs/images/en/app-trip.jpg" width="200" alt="Recorded trip"> | <img src="docs/images/en/app-vehicle.jpg" width="200" alt="Vehicle"> |
+
 The pictures use made-up data only: trips from the simulator and simulated positions on the test iPhone.
 
 ## Running

@@ -7,6 +7,10 @@ everything on the phone and needs no internet to record (the map behind the path
 
 <img src="../docs/images/en/app.gif" width="300" alt="App animation: trip list, recording, recorded trip and vehicle">
 
+| Trips | Recording | Recorded trip | Vehicle |
+|---|---|---|---|
+| <img src="../docs/images/en/app-trips.jpg" width="200" alt="Trips"> | <img src="../docs/images/en/app-recording.jpg" width="200" alt="Recording"> | <img src="../docs/images/en/app-trip.jpg" width="200" alt="Recorded trip"> | <img src="../docs/images/en/app-vehicle.jpg" width="200" alt="Vehicle"> |
+
 You need a Mac with [Xcode](https://developer.apple.com/xcode/) (Apple's tool to build apps) and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen), which creates the Xcode project from `project.yml`:
 

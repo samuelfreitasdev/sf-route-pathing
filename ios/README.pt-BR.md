@@ -7,6 +7,10 @@ celular e não precisa de internet para gravar (o mapa ao fundo precisa).
 
 <img src="../docs/images/pt/app.gif" width="300" alt="Animação do app: lista de trajetos, gravação, trajeto gravado e veículo">
 
+| Trajetos | Gravando | Trajeto gravado | Veículo |
+|---|---|---|---|
+| <img src="../docs/images/pt/app-trips.jpg" width="200" alt="Trajetos"> | <img src="../docs/images/pt/app-recording.jpg" width="200" alt="Gravando"> | <img src="../docs/images/pt/app-trip.jpg" width="200" alt="Trajeto gravado"> | <img src="../docs/images/pt/app-vehicle.jpg" width="200" alt="Veículo"> |
+
 É preciso um Mac com o [Xcode](https://developer.apple.com/xcode/) (a ferramenta da Apple para criar apps) e o
 [XcodeGen](https://github.com/yonaskolb/XcodeGen), que cria o projeto do Xcode a partir de `project.yml`:
 
