@@ -1,0 +1,100 @@
+# A second copy of the system for load tests: its own empty database, so your history is left alone, and the same graph,
+# read-only. `make perf` starts it and removes it. The graph must already exist (`make up` once).
+# SOLVER=pgrouting adds a routing database of its own; QUEUE=redis adds Redis.
+name: sf-route-perf
+
+services:
+  db:
+    image: postgis/postgis:18-3.7-alpine
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: route
+      POSTGRES_USER: route
+      POSTGRES_PASSWORD: performance
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "route", "-d", "route"]
+      interval: 2s
+      retries: 60
+
+  redis:
+    image: redis:8.12-alpine
+    profiles: [redis]
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  routing-db:
+    image: pgrouting/pgrouting:18-3.7-4.0
+    platform: linux/amd64
+    profiles: [pgrouting]
+    environment:
+      POSTGRES_DB: routing
+      POSTGRES_USER: route
+      POSTGRES_PASSWORD: performance
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "route", "-d", "routing"]
+      interval: 2s
+      retries: 60
+
+  # copies the graph into that database, and exits
+  maps:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: maps
+    profiles: [pgrouting]
+    environment:
+      ROUTE_ROUTING_DB_HOST: routing-db
+      POSTGRES_PASSWORD: performance
+    volumes:
+      - map-data:/data/maps:ro
+      - graphs:/data/graphs
+    depends_on:
+      routing-db:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+        required: false
+      maps:
+        condition: service_completed_successfully
+        required: false
+    environment:
+      ROUTE_QUEUE_TYPE: ${PERF_QUEUE:-postgres}
+      ROUTE_REDIS_URL: redis://redis:6379
+      ROUTE_ROUTING_DB_HOST: ${PERF_ROUTING_DB_HOST:-}
+      # a throwaway key, for a server that only this machine reaches and that holds nothing
+      ROUTE_API_KEYS: perf:local-performance-key
+      ROUTE_GRAPHS_DIRECTORY: /data/graphs
+      ROUTE_DB_HOST: db
+      ROUTE_DB_PORT: 5432
+      POSTGRES_PASSWORD: performance
+      # the limit per caller is out of the way: what is measured is the server, not the limit
+      ROUTE_LIMITS_REQUESTSPERSECONDPERSOURCE: 100000
+      LOGGING_FILE_NAME: /tmp/app.log
+    volumes:
+      - graphs:/data/graphs:ro
+    ports:
+      - "127.0.0.1:${PERF_PORT:-8090}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8081/actuator/health/readiness"]
+      interval: 3s
+      retries: 60
+
+volumes:
+  map-data:
+    external: true
+    name: sf-route-pathing_map-data
+  graphs:
+    external: true
+    name: sf-route-pathing_graphs
