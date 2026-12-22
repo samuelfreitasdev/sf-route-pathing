@@ -1,0 +1,10 @@
+.git
+.env
+data
+docs
+**/.gradle
+**/.kotlin
+**/build
+**/node_modules
+**/dist
+ios

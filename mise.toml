@@ -1,0 +1,3 @@
+# `mise install` gets the JDK used by the build
+[tools]
+java = "temurin-25"

@@ -1,0 +1,27 @@
+# each project folder has its own .gitignore for its build output
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store
+
+# local data: maps, graphs and GPS recordings never go into git
+/data/
+*.osm
+*.osm.pbf
+*.gpx
+# small made-up fixtures are allowed
+!**/src/test/resources/**/*.gpx
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# AI tools, per person
+.claude/settings.local.json
+.claude/worktrees/
+
+# JVM crash dumps
+*.hprof
+hs_err_pid*
