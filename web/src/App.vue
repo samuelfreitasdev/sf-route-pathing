@@ -9,6 +9,7 @@ import TrackList from './components/TrackList.vue'
 import VehicleSizeFields from './components/VehicleSizeFields.vue'
 import ZoneList from './components/ZoneList.vue'
 import { api, apiKey, ApiError } from './lib/api'
+import { explain } from './lib/errors'
 import * as format from './lib/format'
 import { language, locale, t, toggleLanguage } from './lib/i18n'
 import type { JobStatus, Point, SolvedRoute, SolverInfo, Track, Vehicle, VehicleSize } from './lib/types'
@@ -18,21 +19,22 @@ import { activeAreas, addZone, loadZones, MAX_CORNERS, saveZones, showAreas, typ
 
 const VEHICLES: Vehicle[] = ['car', 'motorcycle', 'truck']
 const corner = ([latitude, longitude]: [number, number]): Point => ({ latitude, longitude })
+// every stop is on a street a truck with the default measures can use
 const EXAMPLES: Record<'fortaleza' | 'coast' | 'inland', [number, number][]> = {
   fortaleza: [
     [-3.7226, -38.4845],
-    [-3.7243, -38.5187],
-    [-3.7305, -38.5271],
+    [-3.7243, -38.5191],
+    [-3.7277, -38.5243],
     [-3.8072, -38.5223],
   ],
   coast: [
-    [-3.7319, -38.5267],
+    [-3.7299, -38.5247],
     [-3.8914, -38.3919],
     [-4.0347, -38.2467],
     [-4.5611, -37.7689],
   ],
   inland: [
-    [-3.7319, -38.5267],
+    [-3.7299, -38.5247],
     [-4.9708, -39.0153],
     [-7.2306, -39.3153],
   ],
@@ -361,7 +363,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
             </span>
             <button v-if="jobId" class="btn btn-ghost btn-xs" @click="cancel">{{ t('cancel') }}</button>
           </div>
-          <div v-if="error" role="alert" class="alert alert-error alert-soft py-2 text-sm">{{ error }}</div>
+          <div v-if="error" role="alert" class="alert alert-error alert-soft py-2 text-sm">{{ explain(error, language) }}</div>
           <button class="btn btn-block gradient-fill gap-2 border-0 disabled:opacity-40" :disabled="!ready" @click="calculate">
             <span v-if="busy" class="loading loading-spinner loading-sm"></span>
             <AppIcon v-else name="route" />
@@ -371,7 +373,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       </template>
 
       <TrackList v-else-if="tab === 'tracks'" :vehicle="vehicle" :selected="track?.id ?? null" @show="(found) => (track = found)" @imported="adopt" @fail="fail" />
-      <div v-if="tab === 'tracks' && error" role="alert" class="alert alert-error alert-soft m-3 py-2 text-sm">{{ error }}</div>
+      <div v-if="tab === 'tracks' && error" role="alert" class="alert alert-error alert-soft m-3 py-2 text-sm">{{ explain(error, language) }}</div>
 
       <ul v-if="tab === 'history'" class="min-h-0 flex-1 space-y-2 overflow-auto p-3">
         <li v-if="!history.length" class="p-3 text-sm opacity-70">{{ t('emptyHistory') }}</li>
