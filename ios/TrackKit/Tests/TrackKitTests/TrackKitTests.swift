@@ -58,12 +58,18 @@ func measures() {
 
 @Test("numbers the readings and drops the useless ones")
 func filters() throws {
-	let first = try #require(ReadingFilter.reading(after: nil, latitude: 1, longitude: 2, time: start, speed: -1, accuracy: 5))
+	let first = try #require(ReadingFilter.reading(since: start, after: nil, latitude: 1, longitude: 2, time: start, speed: -1, accuracy: 5))
 	#expect(first.sequence == 0)
 	#expect(first.speedMetersPerSecond == nil)
-	#expect(ReadingFilter.reading(after: first, latitude: 1, longitude: 2, time: start + 1, speed: 3, accuracy: 5) == nil)
-	#expect(ReadingFilter.reading(after: first, latitude: 1, longitude: 2, time: start + 5, speed: 3, accuracy: -1) == nil)
-	#expect(ReadingFilter.reading(after: first, latitude: 1, longitude: 2, time: start + 2, speed: 3, accuracy: 5)?.sequence == 1)
+	#expect(ReadingFilter.reading(since: start, after: first, latitude: 1, longitude: 2, time: start + 1, speed: 3, accuracy: 5) == nil)
+	#expect(ReadingFilter.reading(since: start, after: first, latitude: 1, longitude: 2, time: start + 5, speed: 3, accuracy: -1) == nil)
+	#expect(ReadingFilter.reading(since: start, after: first, latitude: 1, longitude: 2, time: start + 2, speed: 3, accuracy: 5)?.sequence == 1)
+}
+
+@Test("drops the position the phone had kept from before the recording started")
+func oldPosition() {
+	#expect(ReadingFilter.reading(since: start, after: nil, latitude: 1, longitude: 2, time: start - 1, speed: 0, accuracy: 5) == nil)
+	#expect(ReadingFilter.reading(since: start, after: nil, latitude: 1, longitude: 2, time: start, speed: 0, accuracy: 5)?.sequence == 0)
 }
 
 @Test("remembers the chosen vehicle and keeps only measures the server accepts")

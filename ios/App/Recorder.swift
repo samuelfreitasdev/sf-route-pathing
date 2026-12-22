@@ -99,9 +99,10 @@ final class Recorder: NSObject, @preconcurrency CLLocationManagerDelegate {
 
 	func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
 		for found in locations {
-			guard var trip = current else { return }
+			guard var trip = current, let started else { return }
 			guard
 				let reading = ReadingFilter.reading(
+					since: started,
 					after: trip.readings.last,
 					latitude: found.coordinate.latitude,
 					longitude: found.coordinate.longitude,
