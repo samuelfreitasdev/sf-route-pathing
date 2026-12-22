@@ -1,0 +1,66 @@
+name: sf-route-pathing
+
+include:
+  - compose.data.yaml
+  - compose.observability.yaml
+
+services:
+  # builds the graph, if it does not exist yet, and exits
+  sf-maps:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: maps
+    environment:
+      FORCE_DOWNLOAD: ${FORCE_DOWNLOAD:-false}
+      # set by `make up-pgrouting`: the graph is then also written to the routing database
+      ROUTE_ROUTING_DB_HOST: ${ROUTE_ROUTING_DB_HOST:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - map-data:/data/maps
+      - graphs:/data/graphs
+    depends_on:
+      routing-db:
+        condition: service_healthy
+        required: false
+
+  sf-route-pathing:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: app
+    depends_on:
+      sf-maps:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    environment:
+      ROUTE_API_KEYS: ${ROUTE_API_KEYS:-}
+      ROUTE_GRAPHS_DIRECTORY: /data/graphs
+      ROUTE_ROUTING_DB_HOST: ${ROUTE_ROUTING_DB_HOST:-}
+      ROUTE_DB_HOST: db
+      ROUTE_DB_PORT: 5432
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      ROUTE_QUEUE_TYPE: ${ROUTE_QUEUE_TYPE:-postgres}
+      ROUTE_REDIS_URL: redis://redis:6379
+      # JSON log file, read by Alloy when observability is on
+      LOGGING_FILE_NAME: /var/log/route/app.log
+      LOGGING_STRUCTURED_FORMAT_FILE: ecs
+      # without a value: passed on only when set, which `make up-all` does
+      MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT:
+    volumes:
+      - graphs:/data/graphs:ro
+      - app-logs:/var/log/route
+    ports:
+      # only this machine; the metrics port 8081 is not published
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8081/actuator/health/readiness"]
+      interval: 10s
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  map-data:
+  graphs:
+  app-logs:

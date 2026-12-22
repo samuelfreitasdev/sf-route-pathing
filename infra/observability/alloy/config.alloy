@@ -1,0 +1,50 @@
+// logs: the application's JSON file -> Loki
+local.file_match "app" {
+	path_targets = [{"__path__" = "/var/log/route/*.log", "service" = "sf-route-pathing"}]
+}
+
+loki.source.file "app" {
+	targets    = local.file_match.app.targets
+	forward_to = [loki.process.app.receiver]
+}
+
+loki.process "app" {
+	stage.json {
+		expressions = {level = "log.level"}
+	}
+	stage.labels {
+		values = {level = ""}
+	}
+	forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}
+
+// traces: OTLP from the application -> Tempo
+otelcol.receiver.otlp "app" {
+	http {
+		endpoint = "0.0.0.0:4318"
+	}
+	output {
+		traces = [otelcol.processor.batch.app.input]
+	}
+}
+
+otelcol.processor.batch "app" {
+	output {
+		traces = [otelcol.exporter.otlp.tempo.input]
+	}
+}
+
+otelcol.exporter.otlp "tempo" {
+	client {
+		endpoint = "tempo:4317"
+		tls {
+			insecure = true
+		}
+	}
+}

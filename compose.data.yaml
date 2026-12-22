@@ -1,0 +1,52 @@
+# Databases. PostgreSQL always runs with the application; Redis and pgRouting are optional.
+services:
+  db:
+    image: postgis/postgis:18-3.7-alpine
+    platform: linux/amd64 # no ARM image is published; on Apple Silicon it runs emulated
+    environment:
+      POSTGRES_DB: route
+      POSTGRES_USER: route
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      # 5434 by default, so it does not clash with a PostgreSQL already on 5432
+      - "127.0.0.1:${DB_PORT:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # over TCP, so the temporary server of the first start does not count
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "route", "-d", "route"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:8.12-alpine
+    profiles: [redis]
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+
+  routing-db:
+    image: pgrouting/pgrouting:18-3.7-4.0
+    platform: linux/amd64
+    profiles: [pgrouting]
+    environment:
+      POSTGRES_DB: routing
+      POSTGRES_USER: route
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - routing-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "route", "-d", "routing"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  redis-data:
+  routing-data:
