@@ -129,6 +129,14 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
   900 tarefas em 63 s; 860 pendentes na queda, todas terminadas em 66 s. Suspeita não verificada para o teto: o solver
   abre no máximo 4 conexões com o banco de rotas.
 
+## Imagens da documentação
+
+- Capturadas sem ferramenta nova: o Chrome em modo sem janela, comandado por um roteiro em Node, e um programa pequeno em
+  Swift para montar os GIFs. Só dados inventados, numa cópia separada do sistema. O roteiro não ficou no projeto.
+- **Problemas vistos ao capturar:** (corrigido: o app agora ignora posições de antes do início) o app aceitava a posição antiga que o iPhone guarda ao começar a
+  gravar (uma gravação de 2 minutos apareceu com 2h 41min). Ainda abertos: o exemplo "Passeio em Fortaleza" não acha rota para caminhão
+  com as medidas padrão; a mensagem de erro da API aparece em inglês na interface em português.
+
 ## Números medidos
 
 **2026-12-22, Mac com processador Apple, Docker com 8 processadores e cerca de 8 GB.**

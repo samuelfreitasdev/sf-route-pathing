@@ -13,6 +13,26 @@ with simulated trips. The [iPhone app](ios/README.md) has only been tested on th
 - [Work plan](docs/plan.md)
 - [Ideas waiting for a decision](docs/ideas.md)
 
+## The system at work
+
+Marking stops, calculating, comparing two solvers and switching from car to truck (which takes other streets):
+
+![Animation: stops marked on the map, route calculated, then the truck route](docs/images/en/route.gif)
+
+Going around a zone to avoid:
+
+![Animation: the route changes to go around the zone marked in red](docs/images/en/zones.gif)
+
+The three themes:
+
+![Animation: the same map in the Neon, Light and Road themes](docs/images/en/themes.gif)
+
+The iPhone recording app:
+
+<img src="docs/images/en/app.gif" width="300" alt="App animation: trip list, recording, recorded trip and vehicle">
+
+The pictures use made-up data only: trips from the simulator and simulated positions on the test iPhone.
+
 ## Running
 
 You need [Docker](https://docs.docker.com/get-docker/) (runs programs in isolated boxes, called containers), `make`

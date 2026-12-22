@@ -5,6 +5,8 @@
 App de iPhone que grava um trajeto e o exporta num arquivo para o sistema. Só grava quando você manda, guarda tudo no
 celular e não precisa de internet para gravar (o mapa ao fundo precisa).
 
+<img src="../docs/images/pt/app.gif" width="300" alt="Animação do app: lista de trajetos, gravação, trajeto gravado e veículo">
+
 É preciso um Mac com o [Xcode](https://developer.apple.com/xcode/) (a ferramenta da Apple para criar apps) e o
 [XcodeGen](https://github.com/yonaskolb/XcodeGen), que cria o projeto do Xcode a partir de `project.yml`:
 
@@ -31,7 +33,8 @@ altura, largura e peso. O celular não tem como medir isso. O veículo vai no ar
 3. Abra o trajeto e toque em **Exportar arquivo**. Envie ao computador (AirDrop, Arquivos).
 4. Na interface web, aba "Gravações", **Importar GPX ou JSON**. Vale o veículo declarado no arquivo, e o planejador do site passa a usar as medidas dele.
 
-É guardada no máximo uma posição a cada 2 segundos. Os trajetos ficam fora do backup do iCloud; apague-os no app quando
+É guardada no máximo uma posição a cada 2 segundos, e nenhuma de antes do toque em "Gravar" (o iPhone costuma
+entregar primeiro a última que ele lembrava). Os trajetos ficam fora do backup do iCloud; apague-os no app quando
 não precisar mais. O arquivo exportado mostra por onde você passou: trate-o como dado pessoal.
 
 ## Visual

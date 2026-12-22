@@ -6,6 +6,8 @@ Situação: as fases 1 e 2 e os passos 3.1 a 3.3 da fase 3 estão implementados 
 
 ## 1. O que o sistema faz
 
+![Tela de planejamento com a rota, a distância e o tempo](images/pt/planner.jpg)
+
 Você informa dois ou mais pontos na Terra (cada um com latitude e longitude, os dois números que localizam um lugar) e
 um tipo de veículo. O sistema devolve o caminho pelas ruas, passando pelos pontos **na ordem informada**, com a
 distância e o tempo de cada trecho e do total, e mostra esse caminho em um mapa.
@@ -198,6 +200,8 @@ sistema. É opcional: `make up-pgrouting` liga os dois.
   pgRouting não existe para Apple Silicon e roda emulada.
 
 ### Zonas a evitar
+
+![Rota contornando uma zona a evitar](images/pt/zones.gif)
 
 Quem pede a rota pode mandar regiões que ela não deve atravessar (*geofences*, ou cercas virtuais), no campo `avoid`:
 uma lista de polígonos, cada um dado pelos seus cantos. São até 10 zonas, de 3 a 50 cantos cada.
@@ -408,6 +412,8 @@ ficam em `route-core`, podem virar um serviço separado se o volume exigir.
 
 ### Como a gravação é tratada
 
+![Gravação importada e encaixada nas ruas](images/pt/tracks.jpg)
+
 - Uma posição recusada continua guardada, com o motivo: fora do mapa-múndi, precisão pior que 100 metros, velocidade ou
   salto impossível (mais de 70 metros por segundo).
 - Depois de encerrada, a gravação espera na tabela `track` até ser encaixada nas vias, uma de cada vez. Situações:
@@ -419,6 +425,8 @@ ficam em `route-core`, podem virar um serviço separado se o volume exigir.
 - Limites: 1000 posições por lote, 100 mil por gravação, arquivo de 5 MB.
 
 ### App iOS
+
+<img src="images/pt/app.gif" width="300" alt="Animação do app de gravação">
 
 Fica em `ios/` ([como usar](../ios/README.pt-BR.md)). Grava o trajeto, guarda tudo no celular e exporta o arquivo JSON do
 projeto. Só grava quando a pessoa manda, continua com a tela bloqueada, pede a localização apenas "durante o uso" e não
@@ -487,6 +495,8 @@ Métricas não levam coordenadas nem identificação de pessoas. Metas (por exem
 das primeiras medições.
 
 ### Painéis automáticos
+
+![Painel do Grafana com pedidos, tempos de resposta e cálculos](images/dashboard.jpg)
 
 Os painéis do Grafana são arquivos do projeto, guardados no git:
 

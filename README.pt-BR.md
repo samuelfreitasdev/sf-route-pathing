@@ -13,6 +13,26 @@ medido só com trajetos simulados. O [app de iPhone](ios/README.pt-BR.md) foi te
 - [Plano de trabalho](docs/plan.pt-BR.md)
 - [Ideias esperando decisão](docs/ideas.pt-BR.md)
 
+## O sistema em funcionamento
+
+Marcar paradas, calcular, comparar dois solvers e trocar de carro para caminhão (que escolhe outras ruas):
+
+![Animação: paradas marcadas no mapa, rota calculada, depois a rota de caminhão](docs/images/pt/route.gif)
+
+Desviar de uma zona a evitar:
+
+![Animação: a rota muda para contornar a zona marcada em vermelho](docs/images/pt/zones.gif)
+
+Os três temas:
+
+![Animação: o mesmo mapa nos temas Neon, Claro e Estrada](docs/images/pt/themes.gif)
+
+O app de gravação para iPhone:
+
+<img src="docs/images/pt/app.gif" width="300" alt="Animação do app: lista de trajetos, gravação, trajeto gravado e veículo">
+
+As imagens usam só dados inventados: trajetos do simulador e posições simuladas no iPhone de teste.
+
 ## Execução
 
 São necessários o [Docker](https://docs.docker.com/get-docker/) (roda os programas em caixas isoladas, chamadas

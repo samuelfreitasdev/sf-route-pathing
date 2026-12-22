@@ -6,6 +6,8 @@ Status: phases 1 and 2 and steps 3.1 to 3.3 of phase 3 are implemented and run w
 
 ## 1. What the system does
 
+![Planning screen with the route, distance and time](images/en/planner.jpg)
+
 You give two or more points on Earth (each with a latitude and a longitude, the two numbers that locate a place) and a
 vehicle type. The system returns the path along the streets, visiting the points **in the given order**, with the
 distance and time of each leg and of the whole trip, and draws that path on a map.
@@ -198,6 +200,8 @@ the system's data. It is optional: `make up-pgrouting` turns both on.
   pgRouting image for Apple Silicon, so it runs emulated.
 
 ### Zones to avoid
+
+![Route going around a zone to avoid](images/en/zones.gif)
 
 The caller can send regions the route must not cross (*geofences*, or virtual fences) in the `avoid` field: a list of
 polygons, each given by its corners. Up to 10 zones, with 3 to 50 corners each.
@@ -410,6 +414,8 @@ This is the iOS app's route: it keeps everything on the phone and exports a file
 
 ### How a recording is handled
 
+![Imported recording matched to the streets](images/en/tracks.jpg)
+
 - A refused position is still stored, with the reason: outside the world, accuracy worse than 100 meters, impossible
   speed or jump (more than 70 meters per second).
 - Once closed, the recording waits in the `track` table until it is matched to the streets, one at a time. States:
@@ -421,6 +427,8 @@ This is the iOS app's route: it keeps everything on the phone and exports a file
 - Limits: 1000 positions per batch, 100 thousand per recording, 5 MB per file.
 
 ### iOS app
+
+<img src="images/en/app.gif" width="300" alt="Recording app animation">
 
 It lives in `ios/` ([how to use it](../ios/README.md)). It records the trip, keeps everything on the phone and exports the
 project's JSON file. It records only when the person asks, goes on with the screen locked, asks for location only "while
@@ -490,6 +498,8 @@ Metrics carry no coordinates and nothing that identifies people. Targets (the ac
 the first measurements.
 
 ### Automatic dashboards
+
+![Grafana dashboard with requests, response times and computations](images/dashboard.jpg)
 
 Grafana dashboards are project files, kept in git:
 

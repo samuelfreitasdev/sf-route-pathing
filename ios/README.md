@@ -5,6 +5,8 @@
 An iPhone app that records a trip and exports it as a file for the system. It records only while you ask it to, keeps
 everything on the phone and needs no internet to record (the map behind the path does).
 
+<img src="../docs/images/en/app.gif" width="300" alt="App animation: trip list, recording, recorded trip and vehicle">
+
 You need a Mac with [Xcode](https://developer.apple.com/xcode/) (Apple's tool to build apps) and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen), which creates the Xcode project from `project.yml`:
 
@@ -31,7 +33,8 @@ wish, height, width and weight. A phone cannot measure these. The vehicle goes i
 3. Open the trip and tap **Export file**. Send it to the computer (AirDrop, Files).
 4. In the web interface, "Recordings" tab, **Import GPX or JSON**. The vehicle declared in the file is used, and the web planner takes its measures.
 
-A position is kept at most every 2 seconds. Trips stay out of the iCloud backup; delete them in the app when you no
+A position is kept at most every 2 seconds. Positions from before you tapped "Record" are left out (the iPhone often hands over the
+last one it remembered first). Trips stay out of the iCloud backup; delete them in the app when you no
 longer need them. The exported file shows where you were: treat it as personal data.
 
 ## Look
