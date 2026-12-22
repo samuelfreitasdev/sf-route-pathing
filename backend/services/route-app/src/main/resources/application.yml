@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: sf-route-pathing
+  webflux:
+    problemdetails:
+      enabled: true
+  r2dbc:
+    url: r2dbc:postgresql://${ROUTE_DB_HOST:localhost}:${ROUTE_DB_PORT:5434}/${ROUTE_DB_NAME:route}
+    username: ${ROUTE_DB_USER:route}
+    password: ${POSTGRES_PASSWORD:}
+  flyway:
+    url: jdbc:postgresql://${ROUTE_DB_HOST:localhost}:${ROUTE_DB_PORT:5434}/${ROUTE_DB_NAME:route}
+    user: ${ROUTE_DB_USER:route}
+    password: ${POSTGRES_PASSWORD:}
+  http:
+    codecs:
+      max-in-memory-size: 256KB
+
+server:
+  port: 8080
+  shutdown: graceful
+
+# health and metrics stay on their own port, which must not be exposed outside
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        route.jobs.wait: true
+  tracing:
+    sampling:
+      probability: ${ROUTE_TRACE_SAMPLING:1.0}
+  # metrics are pulled by Prometheus; nothing is pushed
+  otlp:
+    metrics:
+      export:
+        enabled: false
+
+route:
+  api-keys: ${ROUTE_API_KEYS:}
+  default-solver: ${ROUTE_DEFAULT_SOLVER:graphhopper}
+  solver:
+    graphs-directory: ${ROUTE_GRAPHS_DIRECTORY:}
+    timeout-millis: ${ROUTE_TIMEOUT_MILLIS:5000}
+    # without a host there is no pgrouting solver
+    routing-db-host: ${ROUTE_ROUTING_DB_HOST:}
+    routing-db-port: ${ROUTE_ROUTING_DB_PORT:5432}
+    routing-db-password: ${POSTGRES_PASSWORD:}
+  queue:
+    type: ${ROUTE_QUEUE_TYPE:postgres}
+    redis-url: ${ROUTE_REDIS_URL:redis://localhost:6379}
+  jobs:
+    workers: ${ROUTE_JOB_WORKERS:2}
+    max-queued: 1000
