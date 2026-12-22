@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua posição só é lida enquanto você grava um trajeto, e fica neste celular até você exportar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your position is read only while you record a trip, and stays on this phone until you export it."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
