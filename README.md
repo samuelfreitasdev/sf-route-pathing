@@ -2,6 +2,8 @@
 
 # sf-route-pathing
 
+[![CI](https://github.com/samuelfreitasdev/sf-route-pathing/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelfreitasdev/sf-route-pathing/actions/workflows/ci.yml)
+
 Computes the path, the time and the distance between points on Earth, using several solvers (ways of computing), and
 shows the path on a map. It starts with the state of Ceará, Brazil, for cars, motorcycles and trucks.
 

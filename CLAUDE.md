@@ -76,6 +76,9 @@ make simulate      # inventa trajetos de GPS e os importa (SEED=, TRIPS=)
 make evaluate      # erro do tempo previsto contra o "verdadeiro" do simulador (TRIPS=)
 ```
 
+O CI (`.github/workflows/ci.yml`) repete `make check` (sem formatar, só conferindo), `ios-test` e `ios-build` numa
+cópia limpa, a cada envio à `main` e a cada pull request. Mudou um comando de verificação: mude o fluxo também.
+
 Um módulo só, de dentro de `backend/`: `./gradlew :libs:route-core:test`.
 
 ## Armadilhas

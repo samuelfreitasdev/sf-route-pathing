@@ -17,7 +17,7 @@ Features that came up while building. **Nothing here is approved.** Mark the dec
 | Link to share a route | Makes it easy to show a result | Small | |
 | Own server for map images | The public OpenStreetMap server is not for heavy use | Medium | |
 | HTTPS and a public address | Required before exposing to the internet | Medium | |
-| Automatic checks on every push (CI) | Stops an error from reaching the repository | Small | |
+| Automatic checks on every push (CI) | Stops an error from reaching the repository | Small |Done |
 | Alerts sent by e-mail or message | Today alerts only show in Prometheus | Small | |
 | Database notifies request changes (LISTEN/NOTIFY) | Following a job and the queue stop polling | Medium | |
 | Keep named zones on the server, shared by the same source | Today they stay only in the browser | Medium | |

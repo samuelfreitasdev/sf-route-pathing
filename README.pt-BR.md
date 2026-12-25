@@ -2,6 +2,8 @@
 
 # sf-route-pathing
 
+[![CI](https://github.com/samuelfreitasdev/sf-route-pathing/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelfreitasdev/sf-route-pathing/actions/workflows/ci.yml)
+
 Calcula o caminho, o tempo e a distância entre pontos na Terra, usando vários solvers (formas de calcular), e mostra o
 caminho em um mapa. Começa pelo Ceará, para carro, moto e caminhão.
 

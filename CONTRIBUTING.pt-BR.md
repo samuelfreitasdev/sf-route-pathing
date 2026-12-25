@@ -19,7 +19,8 @@ Para uma funcionalidade nova, converse em uma issue antes de escrever código, p
 3. Faça a menor mudança que resolve o problema, com testes para o comportamento novo.
 4. Rode `make check` (formata, compila e testa; precisa do Docker). Se mudou o app de iPhone, rode também
    `make ios-test`.
-5. Abra um *pull request* (um pedido para trazer a sua mudança para o projeto).
+5. Abra um *pull request* (um pedido para trazer a sua mudança para o projeto). O GitHub então repete essas
+   verificações numa cópia limpa (*integração contínua*, ou CI); elas precisam passar.
 
 ## Convenções
 

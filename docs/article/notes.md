@@ -142,7 +142,8 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
 
 - **Problema:** a regra `*.osm` do `.gitignore`, feita para não versionar mapas, escondeu também o mapa inventado dos
   testes (`grid.osm`): na máquina tudo passava, mas quem clonasse o projeto não rodaria os testes.
-- **Solução:** exceção para os dados de teste, conferida numa cópia só com o que vai para o git.
+- **Solução:** exceção para os dados de teste, conferida numa cópia só com o que vai para o git. Depois, um CI no GitHub
+  Actions passou a verificar uma cópia limpa a cada envio.
 
 ## Números medidos
 

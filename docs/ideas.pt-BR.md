@@ -17,7 +17,7 @@ Funcionalidades que surgiram durante a construção. **Nada daqui está aprovado
 | Link para compartilhar uma rota | Facilita mostrar um resultado a outra pessoa | Pequeno | |
 | Servidor próprio de imagens do mapa | O servidor público do OpenStreetMap não é para uso pesado | Médio | |
 | HTTPS e endereço público | Obrigatório antes de expor na internet | Médio | |
-| Verificação automática a cada envio de código (CI) | Impede que um erro chegue ao repositório | Pequeno | |
+| Verificação automática a cada envio de código (CI) | Impede que um erro chegue ao repositório | Pequeno |Feita |
 | Avisos dos alertas por e-mail ou mensagem | Hoje os alertas só aparecem no Prometheus | Pequeno | |
 | O banco avisar a mudança de um pedido (LISTEN/NOTIFY) | O acompanhamento e a fila deixam de consultar o tempo todo | Médio | |
 | Guardar zonas no servidor, com nome, para todos os usuários da mesma origem | Hoje ficam só no navegador | Médio | |

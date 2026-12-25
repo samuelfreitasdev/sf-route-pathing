@@ -19,7 +19,8 @@ For a new feature, talk about it in an issue before writing code, so that work i
 3. Make the smallest change that solves the problem, with tests for the new behavior.
 4. Run `make check` (formats, compiles and tests; it needs Docker). If you changed the iPhone app, also run
    `make ios-test`.
-5. Open a *pull request* (a request to bring your change into the project).
+5. Open a *pull request* (a request to bring your change into the project). GitHub then repeats these checks on a clean
+   copy (*continuous integration*, or CI); they must pass.
 
 ## Conventions
 
