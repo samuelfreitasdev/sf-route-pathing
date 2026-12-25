@@ -26,7 +26,7 @@ jobs:
           java-version: 25
           cache: gradle
       # compiles, tests (with databases in Docker) and checks the formatting
-      - run: ./gradlew build
+      - run: ./gradlew build --continue
         working-directory: backend
 
   web:

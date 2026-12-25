@@ -144,6 +144,8 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
   testes (`grid.osm`): na máquina tudo passava, mas quem clonasse o projeto não rodaria os testes.
 - **Solução:** exceção para os dados de teste, conferida numa cópia só com o que vai para o git. Depois, um CI no GitHub
   Actions passou a verificar uma cópia limpa a cada envio.
+- **Problema na primeira execução do CI:** o prazo de 20 s de um teste de fila contava a subida do banco; numa máquina
+  sem a imagem baixada, estourava. O banco agora é preparado antes de o relógio começar.
 
 ## Números medidos
 

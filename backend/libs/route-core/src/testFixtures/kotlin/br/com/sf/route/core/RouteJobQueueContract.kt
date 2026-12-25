@@ -17,7 +17,11 @@ abstract class RouteJobQueueContract {
 	/** An empty queue. */
 	abstract fun queue(): RouteJobQueue
 
-	private fun test(block: suspend (RouteJobQueue) -> Unit) = runBlocking { withTimeout(20.seconds) { block(queue()) } }
+	// the queue is made before the clock starts: the first one may wait for a database image to be downloaded
+	private fun test(block: suspend (RouteJobQueue) -> Unit) {
+		val queue = queue()
+		runBlocking { withTimeout(20.seconds) { block(queue) } }
+	}
 
 	@Test
 	fun `delivers every published identifier once, when confirmed`() =
