@@ -12,6 +12,7 @@
 *.gpx
 # small made-up fixtures are allowed
 !**/src/test/resources/**/*.gpx
+!**/src/testFixtures/resources/**/*.osm
 
 # secrets
 .env

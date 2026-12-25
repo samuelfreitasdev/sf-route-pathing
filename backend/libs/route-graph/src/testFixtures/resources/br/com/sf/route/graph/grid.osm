@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="made-up test data">
+	<node id="1" version="1" lat="-3.750" lon="-38.540"/>
+	<node id="2" version="1" lat="-3.750" lon="-38.531"/>
+	<node id="3" version="1" lat="-3.750" lon="-38.522"/>
+	<node id="4" version="1" lat="-3.741" lon="-38.540"/>
+	<node id="5" version="1" lat="-3.741" lon="-38.531"/>
+	<node id="6" version="1" lat="-3.741" lon="-38.522"/>
+	<node id="7" version="1" lat="-3.732" lon="-38.540"/>
+	<node id="8" version="1" lat="-3.732" lon="-38.531"/>
+	<node id="9" version="1" lat="-3.732" lon="-38.522"/>
+	<way id="101" version="1">
+		<nd ref="1"/>
+		<nd ref="2"/>
+		<nd ref="3"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="102" version="1">
+		<nd ref="4"/>
+		<nd ref="5"/>
+		<nd ref="6"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="103" version="1">
+		<nd ref="7"/>
+		<nd ref="8"/>
+		<nd ref="9"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="104" version="1">
+		<nd ref="1"/>
+		<nd ref="4"/>
+		<nd ref="7"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="105" version="1">
+		<nd ref="2"/>
+		<nd ref="5"/>
+		<nd ref="8"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="106" version="1">
+		<nd ref="3"/>
+		<nd ref="6"/>
+		<nd ref="9"/>
+		<tag k="highway" v="residential"/>
+	</way>
+	<way id="107" version="1">
+		<nd ref="1"/>
+		<nd ref="5"/>
+		<tag k="highway" v="residential"/>
+		<tag k="maxheight" v="3"/>
+	</way>
+	<way id="108" version="1">
+		<nd ref="9"/>
+		<nd ref="5"/>
+		<tag k="highway" v="residential"/>
+		<tag k="oneway" v="yes"/>
+	</way>
+</osm>
