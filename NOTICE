@@ -1,0 +1,13 @@
+sf-route-pathing
+Copyright 2026 Samuel Freitas
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Map data is not part of this repository. It is downloaded when the graph is built, and is
+(c) OpenStreetMap contributors, under the Open Database License (ODbL):
+https://www.openstreetmap.org/copyright
+Screenshots under docs/images show map tiles from OpenStreetMap, and from Apple Maps in the
+iPhone app pictures. Those maps remain the property of their owners and are not covered by
+the license of this project.
+
+The software this project uses keeps its own licenses.

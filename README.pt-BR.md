@@ -90,3 +90,9 @@ dados. Marque os dois em "Solvers para comparar", ou rode `make compare`.
 para tudo mantendo os dados. `make help` lista todos os comandos.
 
 Dados do mapa © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Contribuição e licença
+
+Veja [como contribuir](CONTRIBUTING.pt-BR.md), o [código de conduta](CODE_OF_CONDUCT.pt-BR.md) e a
+[política de segurança](SECURITY.pt-BR.md). O código está sob a [licença Apache 2.0](LICENSE); o [NOTICE](NOTICE) trata
+dos dados do mapa e das imagens.

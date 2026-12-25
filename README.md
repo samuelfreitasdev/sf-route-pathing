@@ -90,3 +90,9 @@ database. Tick both under the solvers to compare, or run `make compare`.
 and `make down` stops everything keeping the data. `make help` lists all commands.
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+
+## Contributing and license
+
+See [how to contribute](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and the
+[security policy](SECURITY.md). The code is under the [Apache License 2.0](LICENSE); [NOTICE](NOTICE) covers the map data
+and pictures.
