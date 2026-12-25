@@ -138,6 +138,12 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
   ruas que o caminhão padrão não alcança (três pontos do Centro, movidos de 44 a 310 m); e as mensagens de erro da API,
   escritas em inglês, agora são traduzidas pela interface.
 
+## O que o repositório não tinha
+
+- **Problema:** a regra `*.osm` do `.gitignore`, feita para não versionar mapas, escondeu também o mapa inventado dos
+  testes (`grid.osm`): na máquina tudo passava, mas quem clonasse o projeto não rodaria os testes.
+- **Solução:** exceção para os dados de teste, conferida numa cópia só com o que vai para o git.
+
 ## Números medidos
 
 **2026-12-22, Mac com processador Apple, Docker com 8 processadores e cerca de 8 GB.**
