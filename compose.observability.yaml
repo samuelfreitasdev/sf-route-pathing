@@ -19,7 +19,7 @@ services:
       - loki-data:/loki
 
   tempo:
-    image: grafana/tempo:2.10.11
+    image: grafana/tempo:3.1.2
     profiles: [observability]
     command: ["-config.file=/etc/tempo/config.yml"]
     volumes:
