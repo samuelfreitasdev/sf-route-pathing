@@ -29,7 +29,7 @@ services:
       - redis-data:/data
 
   routing-db:
-    image: pgrouting/pgrouting:18-3.7-4.0
+    image: pgrouting/pgrouting:18-3.7-4.0.3
     platform: linux/amd64
     profiles: [pgrouting]
     environment:
