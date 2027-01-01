@@ -37,4 +37,4 @@ Features that came up while building. **Nothing here is approved.** Mark the dec
 | A layered app icon (Apple's Icon Composer tool) | Fits the current iOS look better | Small | |
 | Consider length, load per axle and dangerous goods | More truck restrictions respected; changes the graph and the map has little data | Medium | |
 | Warn when a route runs along streets with no recorded limit | The person does not rely too much on an incomplete map | Medium | |
-| Make the number of connections of the pgRouting solver configurable (4 today) and measure | May raise how many routes a second it serves | Small | |
+| Make the number of connections of the pgRouting solver configurable (4 today) and measure | May raise how many routes a second it serves | Small |Done |

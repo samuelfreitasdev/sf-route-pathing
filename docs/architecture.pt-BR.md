@@ -196,6 +196,9 @@ sistema. É opcional: `make up-pgrouting` liga os dois.
 - **Zonas a evitar:** as ruas que tocam a zona ficam fora da consulta.
 - **Velocidades aprendidas:** continuam guardadas no banco `db`; o solver as copia para o `routing-db`, e valem já na
   consulta seguinte. O `routing-db` pode ser apagado e preenchido outra vez sem perder nada.
+- **Conexões:** o solver mantém no máximo 4 conexões abertas com o `routing-db`, então no máximo 4 buscas rodam nele ao
+  mesmo tempo. `ROUTE_ROUTING_DB_CONNECTIONS` muda esse número; acima do tanto de rotas que o servidor calcula de uma vez
+  (uma por processador), ele não faz efeito.
 - **Limites:** não há o custo extra de fazer o retorno; um prazo de 30 segundos vale dentro do próprio banco; a imagem do
   pgRouting não existe para Apple Silicon e roda emulada.
 

@@ -196,6 +196,9 @@ the system's data. It is optional: `make up-pgrouting` turns both on.
 - **Zones to avoid:** streets touching the zone are left out of the query.
 - **Learned speeds:** they stay in the `db` database; the solver copies them to `routing-db`, and they count from the next
   query. `routing-db` can be wiped and filled again without losing anything.
+- **Connections:** the solver keeps at most 4 connections open to `routing-db`, so at most 4 searches run there at once.
+  `ROUTE_ROUTING_DB_CONNECTIONS` changes that number; it has no effect above the number of routes the server computes at
+  once (one per processor).
 - **Limits:** there is no extra cost for making a U-turn; a 30-second limit applies inside the database itself; there is no
   pgRouting image for Apple Silicon, so it runs emulated.
 

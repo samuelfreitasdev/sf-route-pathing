@@ -44,6 +44,12 @@ make perf SOLVER=pgrouting
 make perf QUEUE=redis
 ```
 
+Para comparar o número de conexões que o solver pgRouting abre com o banco dele (4 se nada for dito):
+
+```bash
+ROUTE_ROUTING_DB_CONNECTIONS=8 make perf SOLVER=pgrouting
+```
+
 Com `SOLVER=pgrouting` a cópia ganha um banco de rotas próprio e leva alguns minutos a mais para copiar o mapa para ele.
 
 O `soak` fica fora da execução padrão porque só é útil se for longo. `SECONDS` define a duração do `load` e do `soak`,

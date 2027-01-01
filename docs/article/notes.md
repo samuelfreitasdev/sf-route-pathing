@@ -128,6 +128,14 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
 - **pgRouting:** p95 de 276 ms a 20/s; sustenta 25/s e satura perto de 30/s, recusando o excesso com 429, sem erros.
   900 tarefas em 63 s; 860 pendentes na queda, todas terminadas em 66 s. Suspeita não verificada para o teto: o solver
   abre no máximo 4 conexões com o banco de rotas.
+- **Conexões do pgRouting (2026-12-31):** a suspeita se confirmou. Com o número agora configurável
+  (`ROUTE_ROUTING_DB_CONNECTIONS`), o teste de carga foi repetido no mesmo computador de 8 CPUs, calmo, duas vezes para
+  cada valor. Rotas atendidas por segundo nos degraus de 50/s e 100/s: 29 a 31 com 4 conexões, 43 a 44 com 8 e 42 a 44
+  com 16. A 20/s nada muda (p95 de 280 ms). Acima de 8 não há ganho, porque o servidor calcula no máximo uma rota por
+  processador de cada vez. Uma segunda execução com 8 saiu pior (36 a 39/s) e teve recusas já a 25/s; foi tratada como
+  interferência e não entrou na faixa. O padrão continua 4.
+- **Cuidado ao medir:** com outras compilações rodando no mesmo computador (carga acima de 20), duas execuções iguais
+  deram 24/s e 15/s. Aquelas medidas foram descartadas.
 
 ## Imagens da documentação
 

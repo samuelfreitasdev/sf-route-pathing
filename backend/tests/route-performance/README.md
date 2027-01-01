@@ -44,6 +44,12 @@ make perf SOLVER=pgrouting
 make perf QUEUE=redis
 ```
 
+To compare the number of connections the pgRouting solver opens to its database (4 unless set):
+
+```bash
+ROUTE_ROUTING_DB_CONNECTIONS=8 make perf SOLVER=pgrouting
+```
+
 With `SOLVER=pgrouting` the copy gets a routing database of its own and takes a few more minutes to copy the map into it.
 
 `soak` is left out of the default run because it is only useful when long. `SECONDS` sets the length of `load` and

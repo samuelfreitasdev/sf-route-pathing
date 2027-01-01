@@ -56,6 +56,7 @@ route:
     routing-db-host: ${ROUTE_ROUTING_DB_HOST:}
     routing-db-port: ${ROUTE_ROUTING_DB_PORT:5432}
     routing-db-password: ${POSTGRES_PASSWORD:}
+    routing-db-connections: ${ROUTE_ROUTING_DB_CONNECTIONS:4}
   queue:
     type: ${ROUTE_QUEUE_TYPE:postgres}
     redis-url: ${ROUTE_REDIS_URL:redis://localhost:6379}

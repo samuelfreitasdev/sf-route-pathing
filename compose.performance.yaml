@@ -73,6 +73,7 @@ services:
       ROUTE_QUEUE_TYPE: ${PERF_QUEUE:-postgres}
       ROUTE_REDIS_URL: redis://redis:6379
       ROUTE_ROUTING_DB_HOST: ${PERF_ROUTING_DB_HOST:-}
+      ROUTE_ROUTING_DB_CONNECTIONS: ${ROUTE_ROUTING_DB_CONNECTIONS:-4}
       # a throwaway key, for a server that only this machine reaches and that holds nothing
       ROUTE_API_KEYS: perf:local-performance-key
       ROUTE_GRAPHS_DIRECTORY: /data/graphs
