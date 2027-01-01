@@ -134,6 +134,9 @@ Construir um motor de rotas com arquitetura hexagonal, vários solvers e um mapa
   com 16. A 20/s nada muda (p95 de 280 ms). Acima de 8 não há ganho, porque o servidor calcula no máximo uma rota por
   processador de cada vez. Uma segunda execução com 8 saiu pior (36 a 39/s) e teve recusas já a 25/s; foi tratada como
   interferência e não entrou na faixa. O padrão continua 4.
+- **O mesmo com a fila em Redis:** 29 a 31 rotas por segundo com 4 conexões, 34 a 45 com 8 e 43 a 44 com 16, duas
+  execuções cada (a mais baixa com 8 foi a primeira; a segunda deu 43 a 45). Matando o servidor com cerca de 860 tarefas
+  pendentes, as 900 terminaram em todas as execuções, de 66 a 73 s depois de reiniciar.
 - **Cuidado ao medir:** com outras compilações rodando no mesmo computador (carga acima de 20), duas execuções iguais
   deram 24/s e 15/s. Aquelas medidas foram descartadas.
 
