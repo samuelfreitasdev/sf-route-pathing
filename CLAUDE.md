@@ -77,7 +77,9 @@ make evaluate      # erro do tempo previsto contra o "verdadeiro" do simulador (
 ```
 
 O CI (`.github/workflows/ci.yml`) repete `make check` (sem formatar, só conferindo), `ios-test` e `ios-build` numa
-cópia limpa, a cada envio à `main` e a cada pull request. Mudou um comando de verificação: mude o fluxo também.
+cópia limpa, a cada envio à `main` e a cada pull request. Num pull request, o job do iPhone (macOS, com fila demorada) só
+roda se mudar `ios/`, o `Makefile` ou o fluxo. Mudou um comando de verificação: mude o fluxo também. Mantenha os testes
+e o CI rápidos.
 
 Um módulo só, de dentro de `backend/`: `./gradlew :libs:route-core:test`.
 

@@ -20,7 +20,9 @@ For a new feature, talk about it in an issue before writing code, so that work i
 4. Run `make check` (formats, compiles and tests; it needs Docker). If you changed the iPhone app, also run
    `make ios-test`.
 5. Open a *pull request* (a request to bring your change into the project). GitHub then repeats these checks on a clean
-   copy (*continuous integration*, or CI); they must pass.
+   copy (*continuous integration*, or CI); they must pass. The iPhone
+   checks run on a pull request only when it changes `ios/`, the `Makefile` or the CI file, since GitHub can take many
+   minutes to hand out a Mac; they always run on `main`.
 
 ## Conventions
 
