@@ -1,44 +1,30 @@
 version: 2
+multi-ecosystem-groups:
+  all:
+    schedule:
+      interval: monthly
 updates:
   - package-ecosystem: gradle
     directory: /backend
-    schedule:
-      interval: monthly
-    groups:
-      gradle-backend-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
   - package-ecosystem: npm
     directory: /web
-    schedule:
-      interval: monthly
-    groups:
-      npm-web-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
   - package-ecosystem: swift
     directory: /ios/TrackKit
-    schedule:
-      interval: monthly
-    groups:
-      swift-ios-TrackKit-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
   - package-ecosystem: docker
     directory: /backend
-    schedule:
-      interval: monthly
-    groups:
-      docker-backend-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
   - package-ecosystem: docker-compose
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      docker-compose-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      github-actions-minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ["*"]
+    multi-ecosystem-group: all
