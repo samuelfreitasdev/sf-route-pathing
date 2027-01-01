@@ -52,6 +52,9 @@ private const val CHUNK = 1_000
 private const val MIN_MARGIN = 0.03
 private const val MARGIN_PART = 0.25
 
+/** How many searches can be running in the routing database at once. */
+private const val DEFAULT_CONNECTIONS = 4
+
 private const val QUERY_CANCELED = "57014"
 
 /** The nearest place on a road. */
@@ -73,10 +76,14 @@ class PgRoutingSolver(
 	user: String,
 	password: String,
 	private val timeout: Duration,
-	connections: Int = 4,
+	connections: Int = DEFAULT_CONNECTIONS,
 ) : Solver,
 	SpeedAdjustable,
 	AutoCloseable {
+	init {
+		require(connections > 0) { "routing-db-connections must be at least 1, not $connections" }
+	}
+
 	private val pool =
 		ConnectionPool(
 			ConnectionPoolConfiguration
@@ -360,6 +367,7 @@ class PgRoutingSolverProvider : SolverProvider {
 			user = settings["routing-db-user"] ?: "route",
 			password = settings["routing-db-password"].orEmpty(),
 			timeout = (settings["routing-db-timeout-millis"]?.toLong() ?: 30_000).milliseconds,
+			connections = settings["routing-db-connections"]?.toInt() ?: DEFAULT_CONNECTIONS,
 		)
 	}
 }

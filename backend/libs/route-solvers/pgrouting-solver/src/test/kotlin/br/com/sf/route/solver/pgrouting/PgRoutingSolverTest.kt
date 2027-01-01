@@ -11,6 +11,8 @@ import br.com.sf.route.core.speed.RoadSegment
 import br.com.sf.route.core.speed.SegmentSpeed
 import br.com.sf.route.core.speed.SpeedBand
 import br.com.sf.route.graph.GridMap
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -24,6 +26,7 @@ import org.junit.jupiter.api.io.TempDir
 import org.testcontainers.postgresql.PostgreSQLContainer
 import org.testcontainers.utility.DockerImageName
 import java.io.File
+import java.sql.DriverManager
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
 
@@ -68,6 +71,45 @@ class PgRoutingSolverTest {
 		vehicle: Vehicle,
 		vararg junctions: Int,
 	) = runBlocking { solver.solve(RouteRequest(junctions.map(::junction), vehicle, departureTime = CALM)) }
+
+	private fun openConnections(): Int =
+		DriverManager.getConnection(container.jdbcUrl, container.username, container.password).use { connection ->
+			connection.createStatement().use { statement ->
+				val found = statement.executeQuery("SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()")
+				found.next()
+				found.getInt(1)
+			}
+		}
+
+	private fun configured(connections: String) =
+		PgRoutingSolverProvider().create(
+			mapOf(
+				"routing-db-host" to container.host,
+				"routing-db-port" to container.firstMappedPort.toString(),
+				"routing-db-name" to container.databaseName,
+				"routing-db-user" to container.username,
+				"routing-db-password" to container.password,
+				"routing-db-connections" to connections,
+			),
+		) as PgRoutingSolver
+
+	@Test
+	fun `with 2 connections configured, 10 routes at once open only 2`() {
+		configured("2").use { limited ->
+			val before = openConnections()
+			val request = RouteRequest(listOf(junction(1), junction(9)), Vehicle.CAR, departureTime = CALM)
+
+			runBlocking { List(10) { async { limited.solve(request) } }.awaitAll() }
+
+			// the pool keeps them open for the next requests
+			assertEquals(2, openConnections() - before)
+		}
+	}
+
+	@Test
+	fun `refuses to start with no connection at all`() {
+		assertThrows(IllegalArgumentException::class.java) { configured("0").close() }
+	}
 
 	@Test
 	fun `follows the streets through the points in order, one leg between each pair`() {

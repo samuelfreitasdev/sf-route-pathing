@@ -37,4 +37,4 @@ Funcionalidades que surgiram durante a construção. **Nada daqui está aprovado
 | Ícone do app em camadas (ferramenta Icon Composer, da Apple) | Acompanha melhor o visual atual do iOS | Pequeno | |
 | Considerar comprimento, peso por eixo e carga perigosa | Mais restrições de caminhão respeitadas; muda o grafo e há poucos dados no mapa | Médio | |
 | Avisar na rota quando ela passa perto de vias sem limite anotado | A pessoa não confia demais num mapa incompleto | Médio | |
-| Tornar configurável o número de conexões do solver pgRouting (hoje 4) e medir | Pode aumentar quantas rotas por segundo ele atende | Pequeno | |
+| Tornar configurável o número de conexões do solver pgRouting (hoje 4) e medir | Pode aumentar quantas rotas por segundo ele atende | Pequeno |Feita |
